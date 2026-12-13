@@ -1,0 +1,36 @@
+{
+  "name": "magiccue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MagicCue Backend REST API (Node.js + Express + MongoDB)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "seed:plans": "node src/scripts/seedPlans.js",
+    "cleanup:projects": "node src/scripts/cleanupExpiredProjects.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.5.0",
+    "file-type": "^22.3.0",
+    "google-auth-library": "^11.4.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "magiccue": "file:..",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "razorpay": "^2.9.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

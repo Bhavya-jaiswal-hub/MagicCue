@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MagicCue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#7957FF',
+        'soft-purple': '#A78BFA',
+        'deep-charcoal': '#111318',
+        'almost-black': '#090B10',
+        'soft-background': '#F7F8FA',
+        'accent-blue': '#3B82F6',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#6039E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7957FF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#61539F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE9FE',
+        'light-on-secondary-container': '#3B2884',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111318',
+        'light-surface': '#F7F8FA',
+        'light-surface-dim': '#E2E4EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3F7',
+        'light-surface-container': '#EAECEF',
+        'light-surface-container-high': '#E2E5EB',
+        'light-surface-container-highest': '#D8DCE4',
+        'light-on-surface': '#111318',
+        'light-surface-variant': '#E6DFF5',
+        'light-on-surface-variant': '#4B505C',
+        'light-outline': '#737887',
+        'light-outline-variant': '#E2E5EB',
+        'light-inverse-surface': '#111318',
+        'light-inverse-on-surface': '#F7F8FA',
+        'dark-primary': '#A78BFA',
+        'dark-on-primary': '#1C0062',
+        'dark-primary-container': '#7957FF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#32236D',
+        'dark-secondary-container': '#2B2548',
+        'dark-on-secondary-container': '#D8CEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#090B10',
+        'dark-on-background': '#F1F3F7',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#090B10',
+        'dark-surface-bright': '#252935',
+        'dark-surface-container-lowest': '#090B10',
+        'dark-surface-container-low': '#151820',
+        'dark-surface-container': '#1B1E27',
+        'dark-surface-container-high': '#252935',
+        'dark-surface-container-highest': '#303544',
+        'dark-on-surface': '#F1F3F7',
+        'dark-surface-variant': '#282C38',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#232734',
+        'dark-inverse-surface': '#F7F8FA',
+        'dark-inverse-on-surface': '#111318',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-deep-charcoal text-dark-on-surface border-r border-dark-outline-variant justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-gradient-to-br from-electric-violet to-accent-blue text-light-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+            </span>
+            <span class="font-headline text-title-lg text-dark-on-surface">MagicCue</span>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">ADMIN</span>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Admin navigation">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span>Overview</span>
+          </a>
+          <a href="#users" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>User Management</span>
+          </a>
+          <a href="#operations" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            <span>Processing Logs</span>
+          </a>
+          <a href="#payments" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span>Payment Records</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-dark-outline-variant">
+        <a href="#app" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to User App</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl max-w-7xl mx-auto w-full flex flex-col gap-gutter-xl">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Admin Operations</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">Platform metrics, ClearBackdrop API health, user accounts, and Razorpay billing.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span>All systems operational</span>
+        </div>
+      </header>
+
+      <!-- Top KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Total Registered Users</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">group</span>
+          </div>
+          <div class="font-display text-display-md text-light-on-surface tabular-nums">12,480</div>
+          <div class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface tabular-nums"><span class="w-2 h-2 rounded-full bg-success"></span>+8.4% vs last 30d</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Total Processed Images</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">auto_fix_high</span>
+          </div>
+          <div class="font-display text-display-md text-light-on-surface tabular-nums">418,920</div>
+          <div class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface tabular-nums"><span class="w-2 h-2 rounded-full bg-success"></span>+14.2% vs last 30d</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Active Subscriptions</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">workspace_premium</span>
+          </div>
+          <div class="font-display text-display-md text-light-on-surface tabular-nums">1,842</div>
+          <div class="font-label text-label-md text-light-on-surface-variant tabular-nums">1,410 Pro · 432 Business</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Revenue Overview (MRR)</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">payments</span>
+          </div>
+          <div class="font-display text-display-md text-light-on-surface tabular-nums">$48,320</div>
+          <div class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface tabular-nums"><span class="w-2 h-2 rounded-full bg-success"></span>+11.6% monthly growth</div>
+        </article>
+      </section>
+
+      <!-- Processing Analytics & Failed Operations -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface">Processing Statistics by Tool</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">Last 7 days</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-md"><span>AI Background Removal</span><span class="font-mono text-mono-sm tabular-nums">54% (22,410)</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden"><div class="h-full bg-light-primary-container rounded-full" style="width: 54%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-md"><span>Smart Compression</span><span class="font-mono text-mono-sm tabular-nums">21% (8,715)</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden"><div class="h-full bg-soft-purple rounded-full" style="width: 21%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-md"><span>Resize Image</span><span class="font-mono text-mono-sm tabular-nums">14% (5,810)</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden"><div class="h-full bg-accent-blue rounded-full" style="width: 14%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-md"><span>Filters &amp; Format Conversion</span><span class="font-mono text-mono-sm tabular-nums">11% (4,565)</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden"><div class="h-full bg-light-secondary rounded-full" style="width: 11%;"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface">Failed Operations</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-mono text-mono-sm tabular-nums">0.3% rate</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-3 rounded bg-light-surface border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">ClearBackdrop Timeout</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">user_8841 · 34 MB RAW upload</div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-error tabular-nums">12m ago</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">Unsupported Color Profile</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">user_3109 · CMYK TIFF</div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-error tabular-nums">1h ago</span>
+            </div>
+            <div class="p-3 rounded bg-light-surface border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">Quota Exceeded</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">user_5512 · Free tier limit</div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-error tabular-nums">3h ago</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- User Management & Recent Users Table -->
+      <section id="users" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+        <div class="p-gutter-md border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Recent Users &amp; Management</h2>
+          <input type="search" placeholder="Filter users..." aria-label="Filter users" class="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface focus:border-electric-violet focus-visible:ring-2 focus-visible:ring-electric-violet focus:outline-none">
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface">
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">User</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Plan</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Processed</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+              <tr>
+                <td class="py-3 px-gutter-md">
+                  <div class="font-title text-title-md text-light-on-surface">Maya Chen</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">maya@lumenstudio.co</div>
+                </td>
+                <td class="py-3 px-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Pro</span></td>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm tabular-nums">142 images</td>
+                <td class="py-3 px-gutter-md"><span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Active</span></td>
+                <td class="py-3 px-gutter-md text-right"><button type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Manage</button></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-md">
+                  <div class="font-title text-title-md text-light-on-surface">Daniel Ortiz</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">d.ortiz@vervecommerce.com</div>
+                </td>
+                <td class="py-3 px-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Business</span></td>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm tabular-nums">918 images</td>
+                <td class="py-3 px-gutter-md"><span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Active</span></td>
+                <td class="py-3 px-gutter-md text-right"><button type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Manage</button></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-md">
+                  <div class="font-title text-title-md text-light-on-surface">Priya Nair</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">priya@kinetix.io</div>
+                </td>
+                <td class="py-3 px-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Free</span></td>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm tabular-nums">19 images</td>
+                <td class="py-3 px-gutter-md"><span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Active</span></td>
+                <td class="py-3 px-gutter-md text-right"><button type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Manage</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Payment Records -->
+      <section id="payments" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+        <div class="p-gutter-md border-b border-light-outline-variant">
+          <h2 class="font-title text-title-lg text-light-on-surface">Recent Payment Records (Razorpay)</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface">
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Transaction ID</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Customer</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Plan</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">Date</th>
+                <th class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+              <tr>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm text-light-on-surface">pay_Pz92kL01mQx8</td>
+                <td class="py-3 px-gutter-md">d.ortiz@vervecommerce.com</td>
+                <td class="py-3 px-gutter-md">Business (Monthly)</td>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 9, 2026</td>
+                <td class="py-3 px-gutter-md text-right"><span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Captured</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm text-light-on-surface">pay_Pz88xN14vRt2</td>
+                <td class="py-3 px-gutter-md">maya@lumenstudio.co</td>
+                <td class="py-3 px-gutter-md">Pro (Monthly)</td>
+                <td class="py-3 px-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 9, 2026</td>
+                <td class="py-3 px-gutter-md text-right"><span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Captured</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

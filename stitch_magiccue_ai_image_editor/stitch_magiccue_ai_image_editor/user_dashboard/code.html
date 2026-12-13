@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MagicCue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#7957FF',
+        'soft-purple': '#A78BFA',
+        'deep-charcoal': '#111318',
+        'almost-black': '#090B10',
+        'soft-background': '#F7F8FA',
+        'accent-blue': '#3B82F6',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#6039E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7957FF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#61539F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE9FE',
+        'light-on-secondary-container': '#3B2884',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#111318',
+        'light-surface': '#F7F8FA',
+        'light-surface-dim': '#E2E4EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3F7',
+        'light-surface-container': '#EAECEF',
+        'light-surface-container-high': '#E2E5EB',
+        'light-surface-container-highest': '#D8DCE4',
+        'light-on-surface': '#111318',
+        'light-surface-variant': '#E6DFF5',
+        'light-on-surface-variant': '#4B505C',
+        'light-outline': '#737887',
+        'light-outline-variant': '#E2E5EB',
+        'light-inverse-surface': '#111318',
+        'light-inverse-on-surface': '#F7F8FA',
+        'dark-primary': '#A78BFA',
+        'dark-on-primary': '#1C0062',
+        'dark-primary-container': '#7957FF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#32236D',
+        'dark-secondary-container': '#2B2548',
+        'dark-on-secondary-container': '#D8CEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#090B10',
+        'dark-on-background': '#F1F3F7',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#090B10',
+        'dark-surface-bright': '#252935',
+        'dark-surface-container-lowest': '#090B10',
+        'dark-surface-container-low': '#151820',
+        'dark-surface-container': '#1B1E27',
+        'dark-surface-container-high': '#252935',
+        'dark-surface-container-highest': '#303544',
+        'dark-on-surface': '#F1F3F7',
+        'dark-surface-variant': '#282C38',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#232734',
+        'dark-inverse-surface': '#F7F8FA',
+        'dark-inverse-on-surface': '#111318',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside id="dashboardSidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="w-8 h-8 rounded bg-gradient-to-br from-electric-violet to-accent-blue text-light-on-primary-container inline-flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">MagicCue</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="flex flex-col gap-1" aria-label="Dashboard navigation">
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#bg-remover" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers_clear</span>
+            <span>AI Background Remover</span>
+          </a>
+          <a href="#resize" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span>
+            <span>Resize Image</span>
+          </a>
+          <a href="#compress" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span>
+            <span>Compress Image</span>
+          </a>
+          <a href="#filters" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span>Image Filters</span>
+          </a>
+          <a href="#convert" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">transform</span>
+            <span>Format Converter</span>
+          </a>
+
+          <div class="my-2 border-t border-light-outline-variant"></div>
+
+          <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span>My Projects</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>History</span>
+          </a>
+          <a href="#pricing" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+            <span>Pricing / Upgrade</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Plan Usage & User Profile -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md">
+        <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Pro Plan</span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">142 / 250</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full bg-light-primary-container rounded-full" style="width: 57%;"></div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">AI credits remaining this cycle</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO9-xgmmZUn5598NypjX39fFynDZDfAvEk7ZSZlBYQg5M-DmowRNCHEOU7g52qjNfiw53YNTOA0OOQgxuX7NsJV9NIPeG7V8vQfPfilhq39_5in0hPgk2aeVuf0nleyZ4ZG0yKzTyWUMkXquOS7q0ebdubLbJoUZ2X71_ai2MUddPqafxV0w2K91kzr4gZr_E84N84QIPoO9WQnZ8fSGfuO2_hBHVt7uHviSWTFUvFbDRSy-I" alt="Maya Chen" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+          <div class="min-w-0 flex-1">
+            <div class="font-label text-label-md text-light-on-surface">Maya Chen</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">maya@lumenstudio.co</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-14 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-7 h-7 rounded bg-gradient-to-br from-electric-violet to-accent-blue text-light-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_fix_high</span>
+        </span>
+        <span class="font-headline text-title-md text-light-on-surface">MagicCue</span>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO9-xgmmZUn5598NypjX39fFynDZDfAvEk7ZSZlBYQg5M-DmowRNCHEOU7g52qjNfiw53YNTOA0OOQgxuX7NsJV9NIPeG7V8vQfPfilhq39_5in0hPgk2aeVuf0nleyZ4ZG0yKzTyWUMkXquOS7q0ebdubLbJoUZ2X71_ai2MUddPqafxV0w2K91kzr4gZr_E84N84QIPoO9WQnZ8fSGfuO2_hBHVt7uHviSWTFUvFbDRSy-I" alt="Maya Chen" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-xl">
+      <!-- Greeting Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Good morning, Maya</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">What would you like to create today?</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="tabular-nums">108 AI credits left</span>
+          </span>
+          <button type="button" id="topUploadBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Image</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Drag-and-Drop Upload Zone -->
+      <section aria-label="Upload image">
+        <div id="dropZone" class="bg-light-surface-container-lowest border-2 border-dashed border-light-outline-variant hover:border-electric-violet rounded-lg p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md transition-colors cursor-pointer">
+          <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">cloud_upload</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-light-on-surface">Drop an image here to start editing</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Supports JPG, PNG, WEBP · Maximum file size 25 MB</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors cursor-pointer shadow-sm">
+              <span class="font-label text-label-lg">Upload Image</span>
+              <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            </label>
+          </div>
+          <p id="uploadFeedback" class="hidden font-label text-label-md text-light-primary"></p>
+        </div>
+      </section>
+
+      <!-- Quick Tools -->
+      <section aria-label="Quick tools">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Quick Tools</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <a href="#editor-bg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-electric-violet hover:shadow-sm transition-all flex flex-col gap-gutter-sm h-full">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers_clear</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Remove Background</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">AI subject cutout</p>
+            </div>
+          </a>
+
+          <a href="#editor-resize" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-electric-violet hover:shadow-sm transition-all flex flex-col gap-gutter-sm h-full">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Resize Image</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Custom &amp; preset sizes</p>
+            </div>
+          </a>
+
+          <a href="#editor-compress" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-electric-violet hover:shadow-sm transition-all flex flex-col gap-gutter-sm h-full">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Compress Image</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Shrink file weight</p>
+            </div>
+          </a>
+
+          <a href="#editor-filters" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-electric-violet hover:shadow-sm transition-all flex flex-col gap-gutter-sm h-full">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Apply Filters</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Color &amp; tone presets</p>
+            </div>
+          </a>
+
+          <a href="#editor-convert" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-electric-violet hover:shadow-sm transition-all flex flex-col gap-gutter-sm h-full">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">transform</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Convert Format</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">JPG, PNG, WEBP</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Projects -->
+      <section aria-label="Recent projects">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Recent Projects</h2>
+          <a href="#projects" class="font-label text-label-md text-light-primary hover:underline">View all projects</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAWK1BNMq3prvLUX0UzD45oC_h8-n5sGwzufGfD4B5bLwXZCVB4pcjRaHy9XXAbsN99rtgsx3LMefUXQ3wCtrFoKssE8NsINk80uVuv_ZLW__HcIYCIXEKT-cse4RBsTfjQzvXUMyV6DtemLOKCiVa7gODb4L5Iab1ra6H4PnO_ZN_E655IDqp44pHUWKd7Jba97tz315gpRrmY4k-3PIqBTB6x3Ig0TYz_CcxcmX5oANofPG7wHcYX9w" alt="Headphones Studio 01" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Headphones_Studio_01</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Edited 14 mins ago · PNG</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="flex-1 px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors">Open</button>
+              <button type="button" aria-label="Download Headphones_Studio_01" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg3fcttDlKtAsGuF6Yvx-3khqoLYOU8KYM-4rJGZvyAlaMYuEqrz8PiR0og7B42Fv2U9FLzATfkMGE6E62E1BmhNblrXyrrN7Ewv8J-cir-YZLZhO20HW3278LIo7CSdgPt7EfrcDaeZ8ZrZb4LOMqbzQmTypLqyjTdmeGiPvEZ5RZ10J5lqMD56jnL_ZWCWWyHqfhVvCqLFqORZGvVAFktOfgafR9J0zQa5rqaUlq0HlWzmTJww" alt="Chrono Steel Hero" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chrono_Steel_Hero</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Edited 2 hours ago · WEBP</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="flex-1 px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors">Open</button>
+              <button type="button" aria-label="Download Chrono_Steel_Hero" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRWN9mNV_nxviKWPW7DMNxZzG-CXlgzZQIe-WxZ0-SqXOzZpZpv6svGrva7FeD7cA7fw-uqsR4YeiJu17SpSzSlpdHJHF2MNT4KXSgvanDI6Z6HxT8wEZb3bNhHAjnr0Fin29P8yEm2s_kSY2ZgOqnf4Kd9uzeV4vp5Ajt5rpPENeYwLFRMLbVx0lxeR-euLtPnKdVXgMkf06RTaMsVWq7j7UHtOtmYkpYdr7wfFy2lliDnPLvLbokBg" alt="Botanical Serum Pack" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Botanical_Serum_Pack</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Edited yesterday · JPG</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="flex-1 px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors">Open</button>
+              <button type="button" aria-label="Download Botanical_Serum_Pack" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq4PfPUJMx0OHuijvLrEzca1S3WHfMAaJYyxbvzvQIqJoZhf7S0g9y6Q1XAR5_uLroyJpYwTDFS5i7y0aBfeNbiSg6S-xJQHBY2XfDwPJVSUIQJ2GSNhmqgzDvXOs7avYgtwaXwdVtgOpLS4Ft7n2GDrvyf3GHmp4KgmGWfod0tBqKhncsVUF6hONA-JyA3pdkuYA-h6ulMHBmgmkJxo-gKVzCyCPcTnTf7nzEm5pUWOTL5Q8O6Q" alt="Boucle Lounge Catalog" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Boucle Lounge Catalog</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Edited Dec 7 · PNG</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="flex-1 px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors">Open</button>
+              <button type="button" aria-label="Download Boucle_Lounge_Catalog" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('fileInput');
+      var topUploadBtn = document.getElementById('topUploadBtn');
+      var feedback = document.getElementById('uploadFeedback');
+      if (topUploadBtn && fileInput) {
+        topUploadBtn.addEventListener('click', function () { fileInput.click(); });
+      }
+      if (fileInput && feedback) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            feedback.textContent = 'Ready to open "' + fileInput.files[0].name + '" in AI Image Editor Workspace.';
+            feedback.classList.remove('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+stitch_magiccue_ai_image_editor/
+design/
+docs/
+prd.md
+implementation-plan.md
+.env
+.env.*
