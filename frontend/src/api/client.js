@@ -7,7 +7,7 @@ if (!apiBaseUrl) {
 }
 
 const apiClient = axios.create({
-  baseURL: apiBaseUrl || 'http://localhost:5000/api/v1',
+  baseURL: (apiBaseUrl || '/api/v1').replace(/\/+$/, ''),
   withCredentials: true,
   timeout: 30000,
   headers: {

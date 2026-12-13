@@ -5,13 +5,22 @@ import * as authService from '../services/auth.service.js';
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
-const getCookieOptions = (maxAge) => ({
-  httpOnly: true,
-  sameSite: 'lax',
-  secure: env.NODE_ENV === 'production',
-  path: '/',
-  ...(maxAge !== undefined ? { maxAge } : {}),
-});
+const getCookieOptions = (maxAge) => {
+  const isProduction = env.NODE_ENV === 'production';
+  const hasCustomDomain = Boolean(env.COOKIE_DOMAIN);
+  const defaultSameSite = isProduction && !hasCustomDomain ? 'none' : 'lax';
+  const sameSite = env.COOKIE_SAME_SITE || defaultSameSite;
+  const secure = sameSite === 'none' ? true : isProduction;
+
+  return {
+    httpOnly: true,
+    sameSite,
+    secure,
+    path: '/',
+    ...(hasCustomDomain ? { domain: env.COOKIE_DOMAIN } : {}),
+    ...(maxAge !== undefined ? { maxAge } : {}),
+  };
+};
 
 /**
  * POST /api/v1/auth/google

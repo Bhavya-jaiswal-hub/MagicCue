@@ -18,6 +18,7 @@ const REQUIRED_STARTUP_VARS = [
   'GOOGLE_CLIENT_ID',
 ];
 const ALLOWED_NODE_ENVS = new Set(['development', 'test', 'production']);
+const ALLOWED_COOKIE_SAME_SITE = new Set(['lax', 'strict', 'none']);
 
 const missingVars = REQUIRED_STARTUP_VARS.filter((key) => {
   const value = process.env[key];
@@ -45,6 +46,34 @@ const adminEmails = Object.freeze(
     .filter(Boolean)
 );
 
+const clientUrlEntries = process.env.CLIENT_URL.split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+
+if (clientUrlEntries.length === 0) {
+  throw new Error(
+    'Invalid CLIENT_URL environment variable. Expected at least one valid origin URL.'
+  );
+}
+
+const clientOrigins = Object.freeze(
+  clientUrlEntries.map((url) => {
+    try {
+      return new URL(url).origin;
+    } catch {
+      throw new Error(`Invalid CLIENT_URL entry "${url}". Expected a valid URL.`);
+    }
+  })
+);
+
+const cookieDomain = (process.env.COOKIE_DOMAIN || '').trim();
+const cookieSameSite = (process.env.COOKIE_SAME_SITE || '').trim().toLowerCase();
+if (cookieSameSite && !ALLOWED_COOKIE_SAME_SITE.has(cookieSameSite)) {
+  throw new Error(
+    `Invalid COOKIE_SAME_SITE "${cookieSameSite}". Expected one of: lax, strict, none.`
+  );
+}
+
 const cloudinaryCloudName = (process.env.CLOUDINARY_CLOUD_NAME || '').trim();
 const cloudinaryApiKey = (process.env.CLOUDINARY_API_KEY || '').trim();
 const cloudinaryApiSecret = (process.env.CLOUDINARY_API_SECRET || '').trim();
@@ -68,7 +97,10 @@ if (cloudinaryVarsSet > 0 && cloudinaryVarsSet < 3) {
 const env = Object.freeze({
   NODE_ENV: nodeEnv,
   PORT: parsedPort,
-  CLIENT_URL: process.env.CLIENT_URL.trim(),
+  CLIENT_URL: clientOrigins[0],
+  CLIENT_ORIGINS: clientOrigins,
+  COOKIE_DOMAIN: cookieDomain,
+  COOKIE_SAME_SITE: cookieSameSite,
   MONGODB_URI: process.env.MONGODB_URI.trim(),
   JWT_SECRET: process.env.JWT_SECRET.trim(),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN.trim(),

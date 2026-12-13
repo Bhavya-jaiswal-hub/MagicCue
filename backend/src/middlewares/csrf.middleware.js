@@ -3,7 +3,7 @@ import AppError from '../utils/AppError.js';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 const CSRF_EXEMPT_PATHS = new Set(['/api/v1/payments/webhook']);
-const ALLOWED_ORIGIN = new URL(env.CLIENT_URL).origin;
+const ALLOWED_ORIGINS = new Set(env.CLIENT_ORIGINS);
 
 /**
  * Enforce same-origin / allowlisted Origin or Referer on state-changing requests (DEC-03).
@@ -15,7 +15,7 @@ export const csrfProtection = (req, _res, next) => {
 
   const origin = req.get('origin');
   if (origin) {
-    if (origin !== ALLOWED_ORIGIN) {
+    if (!ALLOWED_ORIGINS.has(origin)) {
       return next(new AppError('Invalid request origin', 403, 'CSRF_FORBIDDEN'));
     }
     return next();
@@ -25,7 +25,7 @@ export const csrfProtection = (req, _res, next) => {
   if (referer) {
     try {
       const refererOrigin = new URL(referer).origin;
-      if (refererOrigin !== ALLOWED_ORIGIN) {
+      if (!ALLOWED_ORIGINS.has(refererOrigin)) {
         return next(new AppError('Invalid request referer', 403, 'CSRF_FORBIDDEN'));
       }
       return next();

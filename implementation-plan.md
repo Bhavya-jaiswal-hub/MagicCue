@@ -314,9 +314,9 @@ Implementation proceeds strictly in the following 12 sequential phases (Phases 0
 ### Phase 11: Production Deployment
 | Task ID | Phase | Task Name | Description | Priority | Dependencies | Deliverables | Acceptance Criteria | Status |
 |---|---|---|---|---|---|---|---|---|
-| `P11-001` | Phase 11 | Deploy Backend to Render | Configure Render web service, all backend env vars, MongoDB Atlas access, and `/api/v1/health` check. | Critical | `P10-002` | Live Render API URL | `GET /api/v1/health` returns `200 OK` over HTTPS. | Not Started |
-| `P11-002` | Phase 11 | Deploy Frontend to Vercel | Configure Vercel project, `VITE_*` env vars, SPA rewrite rules, and `CLIENT_URL` CORS match. | Critical | `P11-001` | Live Vercel App URL | Production SPA loads and communicates with Render API. | Not Started |
-| `P11-003` | Phase 11 | Configure External Callbacks & Smoke Test | Register Vercel origin in Google Cloud OAuth, Render webhook URL in Razorpay Test Mode, and run full end-to-end live smoke test. | Critical | `P11-002` | Verified production checklist | OAuth login, upload, AI edit, download, and Razorpay test checkout pass in production. | Not Started |
+| `P11-001` | Phase 11 | Deploy Backend to Render | Configure Render web service (`render.yaml`, `trust proxy`, cross-origin `SameSite=None` / `COOKIE_DOMAIN` cookies, multi-origin CORS/CSRF), all backend env vars, MongoDB Atlas access, and `/api/v1/health` check. | Critical | `P10-002` | `render.yaml` & Live Render API URL | `GET /api/v1/health` returns `200 OK` over HTTPS. | Config Ready (Deploy Pending) |
+| `P11-002` | Phase 11 | Deploy Frontend to Vercel | Configure Vercel project (`frontend/vercel.json` SPA rewrites, zero hardcoded `localhost` URLs), `VITE_*` env vars, and `CLIENT_URL` CORS match. | Critical | `P11-001` | `frontend/vercel.json` & Live Vercel App URL | Production SPA loads and communicates with Render API. | Config Ready (Deploy Pending) |
+| `P11-003` | Phase 11 | Configure External Callbacks & Smoke Test | Document deployment & smoke checklist in `docs/deployment-runbook.md`; register Vercel origin in Google Cloud OAuth, Render webhook URL in Razorpay Test Mode, and run full end-to-end live smoke test. | Critical | `P11-002` | `docs/deployment-runbook.md` & Verified checklist | OAuth login, upload, AI edit, download, and Razorpay test checkout pass in production. | Runbook Ready (Live Test Pending) |
 
 ---
 
@@ -397,7 +397,12 @@ A feature or task **cannot** be marked complete unless every applicable criterio
 - [x] **Phase 8:** SaaS Payments & Usage Enforcement (`P8-001` – `P8-003`)
 - [x] **Phase 9:** Admin Dashboard (`P9-001` – `P9-002`)
 - [x] **Phase 10:** Testing and Quality Assurance (`P10-001` – `P10-002`)
-- [ ] **Phase 11:** Production Deployment (`P11-001` – `P11-003`)
+- [ ] **Phase 11:** Production Deployment (`P11-001` – `P11-003`) — *Repo configs & [deployment-runbook.md](file:///d:/MagicCue/docs/deployment-runbook.md) ready; execute live Render/Vercel deploy & smoke test:*
+  1. Push latest changes to GitHub.
+  2. Create Render Web Service (`rootDir: backend`) with production env vars and verify `/api/v1/health`.
+  3. Create Vercel Project (`rootDir: frontend`) with `VITE_*` env vars and update Render `CLIENT_URL`.
+  4. Configure MongoDB Atlas `0.0.0.0/0`, Google OAuth Authorized JavaScript origins, and Razorpay Test Mode webhook (`RAZORPAY_WEBHOOK_SECRET`).
+  5. Run the live smoke test checklist in [deployment-runbook.md](file:///d:/MagicCue/docs/deployment-runbook.md).
 
 ### 14.2 Pending Decisions & Blocked Items (See [decision-log.md](file:///d:/MagicCue/docs/decision-log.md))
 - [x] **`DEC-01` — APPROVED / VERIFIED (2026-12-11):** ClearBackdrop API contract verified (`POST https://clearbackdrop.com/api/v1/remove-background`, `X-API-Key`, `multipart/form-data` field `image`, raw `image/png` response). `P6-002` unblocked and implemented.
